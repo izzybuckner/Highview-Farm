@@ -705,6 +705,7 @@ h2 {
 }
 
 .inquire-form input,
+.inquire-form select,
 .inquire-form textarea {
   font: inherit;
   color: var(--ink);
@@ -719,6 +720,7 @@ h2 {
 }
 
 .inquire-form input:focus,
+.inquire-form select:focus,
 .inquire-form textarea:focus {
   outline: none;
   border-color: var(--gold);
@@ -735,6 +737,87 @@ h2 {
   color: var(--muted);
 }
 
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.review {
+  margin: 0;
+  padding: 2rem 1.8rem;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+}
+
+.review .stars {
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.review blockquote {
+  margin: 0 0 1.4rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  flex: 1;
+  text-wrap: pretty;
+}
+
+.review figcaption {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.welcome-back {
+  margin: 2rem 0 1.6rem;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+  max-width: 26rem;
+}
+
+.welcome-back .kicker {
+  margin-bottom: 0.4rem;
+}
+
+.inquire .welcome-back p:not(.kicker) {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.alt-book {
+  font-size: 0.92rem;
+}
+
+.inquire-form .check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.inquire-form .check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--forest);
+}
+
+.inquire-form .check span {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
 @media (max-width: 860px) {
   .home-gallery {
     grid-template-columns: 1fr 1fr;
@@ -744,7 +827,8 @@ h2 {
     height: 200px;
   }
 
-  .todo-cards {
+  .todo-cards,
+  .review-list {
     grid-template-columns: 1fr;
   }
 
@@ -805,4 +889,9 @@ h2 {
   html {
     scroll-behavior: auto;
   }
+}
+
+#book,
+#reviews {
+  scroll-margin-top: 4.5rem;
 }
