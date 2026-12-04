@@ -29,13 +29,7 @@
         <a class="current" href="index.html">Home</a>
         <a href="photos.html">Photos</a>
         <a href="nearby.html">Things to do</a>
-        <a
-          class="nav-cta"
-          href="https://www.airbnb.com/rooms/944918152360778142"
-          target="_blank"
-          rel="noopener"
-          >Book on Airbnb</a
-        >
+        <a class="nav-cta" href="index.html#book">Book direct</a>
       </nav>
     </header>
 
@@ -52,8 +46,8 @@
             An 1840s farm stay on more than seventy acres at the foot of the
             Blue Ridge.
           </p>
-          <a class="btn btn-gold" href="https://www.airbnb.com/rooms/944918152360778142" target="_blank" rel="noopener">Book a stay</a>
-          <a class="btn btn-ghost" href="nearby.html">Things to do</a>
+          <a class="btn btn-gold" href="#book">Book a stay</a>
+          <a class="btn btn-ghost" href="#reviews">Guest reviews</a>
         </div>
       </section>
 
@@ -70,7 +64,7 @@
               The Main House sleeps ten. Add the Guest House and the
               Schoolhouse for a larger&nbsp;group.
             </p>
-            <p><a class="btn btn-dark" href="https://www.airbnb.com/rooms/944918152360778142" target="_blank" rel="noopener">Book on Airbnb</a></p>
+            <p><a class="btn btn-dark" href="#book">Check your dates</a></p>
           </div>
         </div>
       </section>
@@ -137,6 +131,36 @@
         </div>
       </section>
 
+      <section class="section reviews" id="reviews">
+        <div class="section-inner">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Guest reviews</p>
+              <h2>What our guests say.</h2>
+            </div>
+            <a href="https://www.airbnb.com/rooms/944918152360778142/reviews" target="_blank" rel="noopener">Read every review on Airbnb</a>
+          </div>
+          <!-- SAMPLE QUOTES: replace each with a real Airbnb review (guest first name + month) before going live. -->
+          <div class="review-list">
+            <figure class="review">
+              <p class="stars" aria-label="5 stars">★★★★★</p>
+              <blockquote>“Sample quote. Paste a favorite line from an Airbnb review about the house and the views.”</blockquote>
+              <figcaption>Guest name · Month 2026</figcaption>
+            </figure>
+            <figure class="review">
+              <p class="stars" aria-label="5 stars">★★★★★</p>
+              <blockquote>“Sample quote. A review that mentions the cattle, the donkeys, or the hot tub works well here.”</blockquote>
+              <figcaption>Guest name · Month 2026</figcaption>
+            </figure>
+            <figure class="review">
+              <p class="stars" aria-label="5 stars">★★★★★</p>
+              <blockquote>“Sample quote. One from a bigger group or a family that used all three houses.”</blockquote>
+              <figcaption>Guest name · Month 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section class="gathering">
         <img
           src="images/doorway.jpg"
@@ -149,14 +173,22 @@
         </div>
       </section>
 
-      <section class="section inquire" id="inquire">
+      <section class="section inquire" id="book">
         <div class="section-inner inquire-inner">
           <div>
-            <p class="kicker">Say hello</p>
-            <h2>We’d love to hear from&nbsp;you.</h2>
+            <p class="kicker">Book direct</p>
+            <h2>Book with us&nbsp;directly.</h2>
             <p>
-              A bigger group, a celebration, or just a question about your stay.
-              Send us a note and we’ll do all we can to&nbsp;help.
+              Send us your dates and we’ll write back to confirm. Booking with
+              us skips the booking-site&nbsp;fees.
+            </p>
+            <div class="welcome-back">
+              <p class="kicker">Welcome back</p>
+              <p>Stayed with us before? Take 10% off your next stay when you book&nbsp;direct.</p>
+            </div>
+            <p class="alt-book">
+              Prefer Airbnb?
+              <a href="https://www.airbnb.com/rooms/944918152360778142" target="_blank" rel="noopener">Book there instead</a>
             </p>
           </div>
           <form class="inquire-form" id="inquire-form">
@@ -168,11 +200,36 @@
               <span>Email</span>
               <input type="email" name="email" autocomplete="email" required />
             </label>
+            <label>
+              <span>Arrive</span>
+              <input type="date" name="arrive" required />
+            </label>
+            <label>
+              <span>Leave</span>
+              <input type="date" name="leave" required />
+            </label>
+            <label>
+              <span>Guests</span>
+              <input type="number" name="guests" min="1" max="30" value="2" required />
+            </label>
+            <label>
+              <span>Houses</span>
+              <select name="houses">
+                <option>Main House</option>
+                <option>Main House + Guest House</option>
+                <option>All three houses</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label class="full check">
+              <input type="checkbox" name="returning" />
+              <span>I’ve stayed at High View before</span>
+            </label>
             <label class="full">
               <span>Message</span>
-              <textarea name="message" rows="4" placeholder="Tell us a little about your plans" required></textarea>
+              <textarea name="message" rows="3" placeholder="Anything we should know, or a question about your stay"></textarea>
             </label>
-            <button class="btn btn-gold" type="submit">Send a note</button>
+            <button class="btn btn-gold" type="submit">Request these dates</button>
           </form>
         </div>
       </section>
@@ -180,7 +237,7 @@
 
     <footer class="site-footer">
       <span>High View Farm · 524 Winery Lane, Roseland, Virginia</span>
-      <span><a href="https://www.airbnb.com/rooms/944918152360778142" target="_blank" rel="noopener">Book on Airbnb</a> · © <span id="year"></span></span>
+      <span><a href="#book">Book direct</a> · <a href="https://www.airbnb.com/rooms/944918152360778142" target="_blank" rel="noopener">Airbnb</a> · © <span id="year"></span></span>
     </footer>
     <script src="script.js"></script>
   </body>

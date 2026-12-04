@@ -27,14 +27,26 @@ window.addEventListener(
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
-// Guest notes open the visitor's email app, addressed to the farm.
+// Booking requests open the visitor's email app, addressed to the farm.
 const INQUIRY_EMAIL = "hello@highview.farm";
 
 document.getElementById("inquire-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(event.target);
   const name = String(data.get("name") || "").trim();
-  const subject = `High View Farm note from ${name}`;
-  const body = `${data.get("message")}\n\n${name}\n${data.get("email")}`;
+  const returning = data.get("returning") ? "Yes, returning guest (10% direct-booking offer)" : "No";
+  const subject = `High View Farm booking request from ${name}`;
+  const body = [
+    `Arrive: ${data.get("arrive")}`,
+    `Leave: ${data.get("leave")}`,
+    `Guests: ${data.get("guests")}`,
+    `Houses: ${data.get("houses")}`,
+    `Stayed before: ${returning}`,
+    "",
+    String(data.get("message") || "").trim(),
+    "",
+    name,
+    data.get("email"),
+  ].join("\n");
   window.location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
